@@ -1,0 +1,198 @@
+﻿@model IEnumerable<Amazon.Models.ProductoListado>
+@{
+    ViewData["Title"] = "Catálogo de Productos";
+    // SIMULACIÓN DE ROL DE CLIENTE: Los usuarios normales no pueden ver las herramientas de administración.
+    bool esAdministrador = false;
+}
+
+@* 1. CARGA DE FONT AWESOME (Asumimos que está en el _Layout o enlazado) *@
+<script src="https://kit.fontawesome.com/1df5aebac9.js" crossorigin="anonymous"></script>
+
+@* CSS Personalizado para la Estética de Amazon (Debería estar en un archivo .css o _Layout.cshtml) *@
+<style>
+    :root {
+        --amazon-dark: #131921;
+        --amazon-orange: #ff9900;
+        --amazon-light-bg: #eaeded;
+        --amazon-box: #fff;
+    }
+
+    /* Fondo general de la página de inicio */
+    body {
+        background-color: var(--amazon-light-bg) !important;
+    }
+
+    /* Estilo para las tarjetas modulares (shadow) */
+    .amazon-card {
+        background-color: var(--amazon-box);
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        height: 100%;
+    }
+
+    /* ESTILO ELIMINADO: Se removió el .hero-area-simulacrum y sus estilos de superposición. */
+
+    /* Estilo para el contenedor del ícono de reemplazo */
+    .icon-placeholder {
+        background-color: #f8f9fa; /* Fondo muy claro */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Nuevo estilo para el botón de Amazon Naranja */
+    .btn-amazon-orange {
+        background-color: var(--amazon-orange);
+        border-color: #f0c14b; /* Un borde ligeramente diferente para el efecto 3D */
+        color: var(--amazon-dark);
+        transition: all 0.2s;
+    }
+
+        .btn-amazon-orange:hover {
+            background-color: #e48e00; /* Un poco más oscuro al pasar el ratón */
+            border-color: #f0c14b;
+            color: var(--amazon-dark);
+        }
+</style>
+
+@* --- INICIO DE LA ESTRUCTURA PRINCIPAL TIPO AMAZON --- *@
+<div class="container-fluid p-0">
+
+    @* NOTA: ELIMINADO el carrusel (Hero Area) *@
+
+    <div class="container-xl mt-5">
+        @* Ajustado el margen superior a mt-5 para separar del navbar *@
+
+        @* Título principal del Catálogo *@
+        <div class="mb-4">
+            <h2 class="fw-bold">Catálogo de Productos</h2>
+        </div>
+
+        @* NOTA: Se ha eliminado el Formulario de Búsqueda de esta vista porque el usuario indicó que ya se encuentra en el Layout. *@
+
+        @* 2. CUADRÍCULA MODULAR DE PRODUCTOS *@
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4 mb-5">
+                @* Eliminado style="position: relative; z-index: 20;" *@
+
+                @* El loop de productos comienza aquí, integrado en la cuadrícula de Bootstrap *@
+                @foreach (var producto in Model)
+                {
+
+                    @* Lógica para la URL de la imagen: SIEMPRE se asegura que se use una cadena que forzará el evento onerror si los datos están ausentes, garantizando el fallback. *@
+                    string imageUrl = string.IsNullOrWhiteSpace(producto.url_imagen_principal) ? "fallback-error-url-force" : producto.url_imagen_principal;
+
+
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="amazon-card h-100">
+                            @* 2. IMPLEMENTACIÓN DEL MANEJADOR DE ERRORES (onerror) *@
+                            <div style="height: 180px; overflow: hidden; margin-bottom: 1rem;">
+                                @* Usamos la URL que garantiza un error si el dato es nulo/vacío, forzando el fallback. *@
+                                <img src="@imageUrl"
+                                     class="card-img-top rounded"
+                                     alt="@producto.nombre"
+                                     style="width: 100%; height: 100%; object-fit: cover;"
+                                     onerror="this.onerror=null; reemplazarConIcono(this, 'fa-brands fa-product-hunt');">
+                            </div>
+
+                            <div class="d-flex flex-column" style="flex-grow: 1;">
+                                <a asp-controller="Productos" asp-action="Detalles" asp-route-id="@producto.id_producto"
+                                   class="text-decoration-none text-dark hover-underline">
+                                    <h5 class="card-title text-truncate fw-bold">@producto.nombre</h5>
+                                </a>
+
+                                <p class="card-text text-muted small mt-1 mb-2">
+                                    @(producto.descripcion != null && producto.descripcion.Length > 80 ? producto.descripcion.Substring(0, 80) + "..." : producto.descripcion)
+                                </p>
+                            </div>
+
+                            <div class="mt-auto pt-3 border-top">
+                                @* Usando precio_minimo del ViewModel *@
+                                <p class="card-text text-danger fs-5 fw-bold mb-2">@producto.precio_minimo.ToString("C")</p>
+
+                                @* Botón de Agregar al Carrito (Cambiado a color Amazon Naranja) *@
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-amazon-orange fw-bold">
+                                        <i class="fas fa-shopping-cart me-1"></i> Agregar al Carrito
+                                    </button>
+
+                                    @* Los botones de administrador (Editar/Eliminar) están ocultos porque esAdministrador es false *@
+                                    @if (esAdministrador)
+                                    {
+                                        <hr class="my-2" />
+                                        <div class="btn-group" role="group">
+                                            <a asp-controller="Admin" asp-action="EditarProducto" asp-route-id="@producto.id_producto" class="btn btn-info btn-sm">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+                                            <form asp-controller="Admin" asp-action="EliminarProducto" asp-route-id="@producto.id_producto" method="post" class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('¿Estás seguro de que quieres eliminar el producto @producto.nombre?');">
+                                                    <i class="fas fa-trash-alt"></i> Eliminar
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @* El loop de productos termina aquí *@
+
+            </div>
+        }
+        else
+        {
+            <div class="col-12">
+                <p class="alert alert-warning text-center">No se encontraron productos que coincidan con la búsqueda.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@* 4. Banner de Final de Contenido (Llamada a la Acción, debajo del catálogo) *@
+<div class="mt-4 py-4 bg-white text-center border-top border-bottom border-secondary-subtle">
+    <p class="fs-6 mb-2">¡Explora más ofertas!</p>
+    <a href="#" class="text-primary text-decoration-none small">Volver al inicio del catálogo</a>
+</div>
+@* --- FIN DE LA ESTRUCTURA PRINCIPAL TIPO AMAZON --- *@
+
+
+@section Scripts {
+    <script>
+        // 3. FUNCIÓN JAVASCRIPT PARA REEMPLAZAR IMAGEN FALLIDA CON ÍCONO
+        function reemplazarConIcono(imgElement, iconoClase) {
+
+            // Si la imagen ya está reemplazada, no hacer nada.
+            if (imgElement.dataset.reemplazado) return;
+
+            // Crear el contenedor (div) para el ícono
+            var iconoContainer = document.createElement('div');
+
+            // Establecer que ocupe todo el espacio del contenedor padre (180px de alto)
+            iconoContainer.style.width = '100%';
+            iconoContainer.style.height = '100%';
+
+            // Usamos una clase CSS predefinida para el estilo del placeholder
+            // Y mantenemos 'card-img-top' y 'rounded' para heredar bordes.
+            iconoContainer.className = 'rounded card-img-top icon-placeholder';
+
+            // Crear el ícono de Font Awesome (i)
+            var icono = document.createElement('i');
+            icono.className = iconoClase;
+            icono.style.fontSize = '3rem'; // Ícono grande
+            icono.style.color = 'var(--amazon-orange)'; // 🚨 Color naranja de Amazon
+
+            // Añadir el ícono
+            iconoContainer.appendChild(icono);
+
+            // Marcar el elemento como reemplazado
+            iconoContainer.dataset.reemplazado = 'true';
+
+            // Reemplazar la imagen en el DOM
+            imgElement.parentNode.replaceChild(iconoContainer, imgElement);
+        }
+    </script>
+}

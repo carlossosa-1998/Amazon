@@ -1,0 +1,27 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var stat = Model.FirstOrDefault();
+}
+
+<div class="container mt-5">
+    <h2>Panel de Administración</h2>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Total Pedidos</div>
+                <div class="card-body">
+                    <h5 class="card-title">@stat?.total_pedidos</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Ingresos Totales</div>
+                <div class="card-body">
+                    <h5 class="card-title">@(((decimal)(stat?.ingresos_totales ?? 0)).ToString("C"))</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

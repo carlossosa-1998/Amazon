@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Amazon.Models.TblDirecciones>
+@{
+    ViewData["Title"] = "Seleccionar Dirección";
+}
+
+<div class="container mt-5">
+    <h2>Selecciona una dirección de envío</h2>
+    <form asp-action="GuardarEnvio" method="post">
+        @foreach (var dir in Model)
+        {
+            <div class="form-check mb-3 border p-3 rounded">
+                <input class="form-check-input" type="radio" name="idDireccion" value="@dir.id_direccion" required>
+                <label class="form-check-label">
+                    @dir.linea_direccion1 <br />
+                    @dir.codigo_postal
+                </label>
+            </div>
+        }
+        <button type="submit" class="btn btn-warning mt-3">Usar esta dirección</button>
+    </form>
+</div>

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Amazon.Models.TblPedidos>
+@{
+    ViewData["Title"] = "Mis Pedidos";
+}
+
+<div class="container mt-5">
+    <h2>Mis Pedidos</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID Pedido</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pedido in Model)
+            {
+                <tr>
+                    <td>@pedido.id_pedido</td>
+                    <td>@pedido.fecha_pedido</td>
+                    <td>@pedido.total_final.ToString("C")</td>
+                    <td>@pedido.estado_pedido</td>
+                    <td>
+                        <a asp-action="DetallesPedidos" asp-route-id="@pedido.id_pedido" class="btn btn-sm btn-info">Ver Detalles</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Amazon.Models.TblInventarios>
+@{
+    ViewData["Title"] = "Inventarios";
+}
+
+<div class="container mt-5">
+    <h2>Control de Inventarios</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Almacén</th>
+                <th>Variante</th>
+                <th>Disponible</th>
+                <th>Ubicación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var inv in Model)
+            {
+                <tr>
+                    <td>@inv.id_almacen</td>
+                    <td>@inv.id_variante</td>
+                    <td>@inv.cantidad_disponible</td>
+                    <td>@inv.ubicacion_pasillo</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

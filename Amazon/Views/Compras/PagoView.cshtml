@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Método de Pago";
+}
+
+<div class="container mt-5">
+    <h2>Método de Pago</h2>
+    <div class="card p-4">
+        <form asp-action="ProcesarPago" method="post">
+            <div class="mb-3">
+                <label>Número de Tarjeta (Simulado)</label>
+                <input type="text" class="form-control" placeholder="0000 0000 0000 0000" />
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Finalizar Compra</button>
+        </form>
+    </div>
+</div>

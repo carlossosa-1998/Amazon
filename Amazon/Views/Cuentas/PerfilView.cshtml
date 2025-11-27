@@ -1,0 +1,16 @@
+﻿@model Amazon.Models.TblUsuarios
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container mt-5">
+    <h2>Mi Perfil</h2>
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Nombre:</strong> @Model.nombre @Model.apellido</p>
+            <p><strong>Correo:</strong> @Model.correo_electronico</p>
+            <p><strong>Miembro desde:</strong> @Model.fecha_registro</p>
+            <a asp-controller="Cuentas" asp-action="Logout" class="btn btn-danger">Cerrar Sesión</a>
+        </div>
+    </div>
+</div>

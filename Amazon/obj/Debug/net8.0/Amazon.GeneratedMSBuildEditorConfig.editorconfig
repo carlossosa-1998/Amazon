@@ -1,0 +1,109 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Amazon
+build_property.RootNamespace = Amazon
+build_property.ProjectDir = C:\Users\carlo\Desktop\2025\III-PAC\BD1\Proyecto\Proyecto\Amazon\Amazon\Amazon\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\carlo\Desktop\2025\III-PAC\BD1\Proyecto\Proyecto\Amazon\Amazon\Amazon
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Admin/ControlProductosView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ29udHJvbFByb2R1Y3Rvc1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Admin/InventariosView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW52ZW50YXJpb3NWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Admin/PedidosView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGVkaWRvc1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Admin/ResumenView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVzdW1lblZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Carritos/CarritosView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2Fycml0b3NcQ2Fycml0b3NWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Compras/ConfirmacionView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcHJhc1xDb25maXJtYWNpb25WaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Compras/PagoView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcHJhc1xQYWdvVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Compras/ShippingView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcHJhc1xTaGlwcGluZ1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Cuentas/LoginView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VlbnRhc1xMb2dpblZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Cuentas/PerfilView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VlbnRhc1xQZXJmaWxWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Cuentas/RegistroView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VlbnRhc1xSZWdpc3Ryb1ZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Pedidos/DetallesPedidosView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVkaWRvc1xEZXRhbGxlc1BlZGlkb3NWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Pedidos/HistorialView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVkaWRvc1xIaXN0b3JpYWxWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Productos/DetallesView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXERldGFsbGVzVmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Productos/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/carlo/Desktop/2025/III-PAC/BD1/Proyecto/Proyecto/Amazon/Amazon/Amazon/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-14dwaw7pft

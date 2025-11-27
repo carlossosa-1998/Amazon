@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Amazon.Models.TblPedidos>
+@{
+    ViewData["Title"] = "Todos los Pedidos";
+}
+
+<div class="container mt-5">
+    <h2>Gestión de Pedidos</h2>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.id_pedido</td>
+                    <td>@p.id_cliente</td>
+                    <td>@p.total_final.ToString("C")</td>
+                    <td>@p.estado_pedido</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

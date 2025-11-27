@@ -1,0 +1,93 @@
+﻿@model Amazon.Models.ProductoListado
+@{
+    ViewData["Title"] = @Model.nombre;
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJzLlF8g3d1F/kGk/rU3g8U6N8Dq2W6Z/6mNl5vK0f0T0Y72tE9qF7s3N0/Q=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    .icon-placeholder-lg {
+        height: 400px;
+        width: 100%;
+        background-color: #f8f9fa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #adb5bd;
+        padding: 20px;
+    }
+
+    .placeholder-text-lg {
+        margin-top: 15px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-5">
+
+            @if (string.IsNullOrEmpty(Model.url_imagen_principal))
+            {
+                <div class="icon-placeholder-lg rounded shadow-sm">
+                    <i class="fas fa-box-open fa-5x mb-3"></i>
+                    <small class="placeholder-text-lg">IMAGEN NO DISPONIBLE</small>
+                </div>
+            }
+            else
+            {
+                <img src="@Model.url_imagen_principal"
+                     alt="@Model.nombre"
+                     class="img-fluid rounded shadow-sm"
+                     style="max-height: 400px; width: 100%; object-fit: cover;"
+                     onerror="this.onerror=null; reemplazarConIconoDetalles(this);" />
+            }
+
+        </div>
+        <div class="col-md-7">
+            <h1>@Model.nombre</h1>
+            <p class="text-muted">ID: @Model.id_producto</p>
+            <h2 class="text-success my-4">@Model.precio_minimo.ToString("C")</h2>
+
+            <p>@Model.descripcion</p>
+
+            <hr />
+
+            <form asp-controller="Carritos" asp-action="Agregar" method="post" class="d-flex align-items-center">
+                <input type="hidden" name="idVariante" value="@Model.id_producto" />
+                <input type="number" name="cantidad" value="1" min="1" class="form-control me-3" style="width: 80px;" />
+                <button type="submit" class="btn btn-warning btn-lg flex-grow-1">
+                    <i class="fas fa-cart-plus"></i> Añadir al Carrito
+                </button>
+            </form>
+
+            <a asp-controller="Productos" asp-action="Index" class="btn btn-outline-secondary mt-3">Volver al Catálogo</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function reemplazarConIconoDetalles(imgElement) {
+            var iconoContainer = document.createElement('div');
+            iconoContainer.className = 'icon-placeholder-lg rounded shadow-sm';
+
+            var faIcon = document.createElement('i');
+            faIcon.className = 'fas fa-box-open fa-5x mb-3';
+
+            var mensaje = document.createElement('small');
+            mensaje.className = 'placeholder-text-lg';
+            mensaje.textContent = "IMAGEN NO DISPONIBLE";
+
+            iconoContainer.appendChild(faIcon);
+            iconoContainer.appendChild(mensaje);
+
+            var parent = imgElement.parentNode;
+            parent.replaceChild(iconoContainer, imgElement);
+        }
+    </script>
+}
